@@ -1,0 +1,35 @@
+{
+    "validUser":
+    {
+        "email": "test@qabrains.com",
+        "password": "Password123"
+    },
+    "invalidUser":
+    {
+        "email": "invalid@test.com",
+        "password": "Wrong123"
+    },
+    
+    "checkoutUser": {
+        "firstName": "Ann",
+        "lastName": "Jacob",
+        "email": "test@qabrains.com",
+        "postalCode": "1207"
+    }
+,
+
+    "products": 
+    {
+        "product1": "Wireless Headphones",
+        "product2": "Gaming Keyboard",
+        "product3": "Smart Watch"
+    },
+    "checkoutProducts": {
+    "firstProductIndex": 0,
+    "secondProductIndex": 1
+  },
+  "favourites": {
+    "firstProductIndex": 0,
+    "secondProductIndex": 1
+  }
+}
