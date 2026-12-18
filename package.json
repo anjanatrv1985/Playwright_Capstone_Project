@@ -1,14 +1,16 @@
 {
   "name": "capstoneproject",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Playwright + JavaScript POM framework for the QA Brains practice e-commerce site",
   "scripts": {
-     "test": "playwright test",
-     "test:smoke": "playwright test --grep @smoke",
-      "test:regression": "playwright test --grep @regression",
-      "test:headed": "playwright test --headed",
-      "report": "playwright show-report"
+    "clean": "node -e \"['allure-results','allure-report','test-results','playwright-report','screenshots'].forEach(d=>require('fs').rmSync(d,{recursive:true,force:true}))\"",
+    "test": "npm run clean && playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results -o allure-report",
+    "allure:open": "allure open allure-report"
   },
   "keywords": [],
   "author": "",
@@ -23,5 +25,4 @@
   "dependencies": {
     "dotenv": "^18.0.10"
   }
-  
 }

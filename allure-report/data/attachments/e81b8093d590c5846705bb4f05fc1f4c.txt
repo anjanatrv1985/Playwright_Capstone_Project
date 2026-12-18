@@ -1,6 +1,0 @@
-Sort options found: [
-  'A to Z (Ascending)',
-  'Z to A (Descending)',
-  'Low to High (Price)',
-  'High to Low (Price)'
-]
