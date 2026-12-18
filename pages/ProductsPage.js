@@ -1,6 +1,6 @@
 const { expect } = require('@playwright/test');
 
-class ProductsPage {
+export class ProductsPage {
 
     constructor(page) {
 

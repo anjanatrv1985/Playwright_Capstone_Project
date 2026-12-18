@@ -139,11 +139,6 @@ test.describe('Sorting', () => {
         const options =
             await productsPage.getSortOptions();
 
-        console.log(
-            'Sort options found:',
-            options
-        );
-
         expect(options.length)
             .toBeGreaterThan(0);
 
