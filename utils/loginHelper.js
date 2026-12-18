@@ -8,12 +8,12 @@ class LoginHelper {
 
     async login(email, password) {
 
-        // STEP 1: Navigate to login
+        // Navigate to login
         await this.page.goto('/ecommerce/login', {
             waitUntil: 'domcontentloaded'
         });
 
-        // STEP 2: Define page locators
+        // Define page locators
         const emailTextbox = this.page.locator('#email');
 
         const passwordTextbox = this.page.locator('#password');
@@ -28,7 +28,7 @@ class LoginHelper {
             exact: true
         });
 
-        // STEP 3: Wait until either the login form or
+        // Wait until either the login form or
         // authenticated Products page becomes visible.
         await expect.poll(async () => {
 
@@ -46,7 +46,7 @@ class LoginHelper {
             timeout: 10000
         }).not.toBe('loading');
 
-        // STEP 4: Check whether the user is already logged in
+        // Check whether the user is already logged in
         if (await productsHeading.isVisible()) {
 
             await expect(this.page)
@@ -55,25 +55,25 @@ class LoginHelper {
             return;
         }
 
-        // STEP 5: Login form is available
+        // Login form is available
         await expect(emailTextbox).toBeVisible();
 
         await expect(passwordTextbox).toBeVisible();
 
-        // STEP 6: Enter credentials
+        // Enter credentials
         await emailTextbox.fill(email);
 
         await passwordTextbox.fill(password);
 
-        // STEP 7: Verify values before submitting
+        // Verify values before submitting
         await expect(emailTextbox).toHaveValue(email);
 
         await expect(passwordTextbox).toHaveValue(password);
 
-        // STEP 8: Click Login
+        // Click Login
         await loginButton.click();
 
-        // STEP 9: Verify successful authentication
+        // Verify successful authentication
         await expect(this.page)
             .toHaveURL(/\/ecommerce$/, {
                 timeout: 10000

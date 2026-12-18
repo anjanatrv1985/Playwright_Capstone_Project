@@ -1,4 +1,4 @@
-// @ts-check
+
 const { defineConfig } = require('@playwright/test');
 
 require('dotenv').config();
