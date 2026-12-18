@@ -14,16 +14,10 @@
         "firstName": "Ann",
         "lastName": "Jacob",
         "email": "test@qabrains.com",
-        "postalCode": "1207"
+        "postalCode": "698765"
     }
 ,
-
-    "products": 
-    {
-        "product1": "Wireless Headphones",
-        "product2": "Gaming Keyboard",
-        "product3": "Smart Watch"
-    },
+    
     "checkoutProducts": {
     "firstProductIndex": 0,
     "secondProductIndex": 1

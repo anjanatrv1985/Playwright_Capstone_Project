@@ -1,7 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const JsonReader = require('../utils/jsonReader');
-const { LoginPage } = require('../pages/LoginPage');
-
+const LoginPage = require('../pages/LoginPage');
 const data = JsonReader.getTestData();
 
 test.describe('Login', () => {

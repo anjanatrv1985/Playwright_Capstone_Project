@@ -73,11 +73,7 @@ class ProductsPage {
         });
     }
 
-    imageOf(card) {
-
-        return card.locator('img').first();
-    }
-
+    
     // ==================================================
     // DATA EXTRACTION
     // ==================================================
@@ -159,15 +155,11 @@ class ProductsPage {
 
     async openCart() {
 
-    console.log('URL before cart click:', this.page.url());
-
     // Verify the existing cart locator is visible
     await expect(this.cartIcon).toBeVisible();
 
     // Click the cart icon
     await this.cartIcon.click();
-
-    console.log('URL immediately after click:', this.page.url());
 
     // Verify navigation
     await expect(this.page)
@@ -175,7 +167,6 @@ class ProductsPage {
             timeout: 10000
         });
 
-    console.log('URL after navigation:', this.page.url());
 }
 
     // ==================================================
@@ -240,78 +231,6 @@ class ProductsPage {
     // Click the option
     await option.click();
 
-    // Print the selected option for debugging
-    console.log('Sorting selected:', optionText);
-}
-
-    // Get product names in their actual screen position order
-async getNamesInVisualOrder() {
-
-    const count = await this.getProductCount();
-
-    const products = [];
-
-    for (let i = 0; i < count; i++) {
-
-        const nameLocator = this.nameOf(this.card(i));
-
-        const name = (await nameLocator.innerText()).trim();
-
-        const box = await nameLocator.boundingBox();
-
-        if (!box) {
-            throw new Error(
-                `Product ${i} is not visible on the page`
-            );
-        }
-
-        products.push({
-            name: name,
-            x: box.x,
-            y: box.y
-        });
-    }
-
-    // Sort by screen position:
-    // top to bottom, then left to right
-    products.sort((a, b) => {
-
-        if (Math.abs(a.y - b.y) > 10) {
-            return a.y - b.y;
-        }
-
-        return a.x - b.x;
-    });
-
-    
-    return products.map(product => product.name);
-}
-    async getSortedProductNames() {
-
-    return await this.getNamesInVisualOrder();
-
-}
-    async logout(email) {
-
-    await this.openUserMenu(email);
-
-    await this.page
-        .getByText(/logout|log out|sign out/i)
-        .first()
-        .click();
-
-    await expect(
-        this.page.getByText(
-            /are you sure you want to log out/i
-        )
-    ).toBeVisible();
-
-    await this.page
-        .getByRole('button', {
-            name: /^logout$/i
-        })
-        .last()
-        .click();
 }
 
     // ==================================================

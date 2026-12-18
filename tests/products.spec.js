@@ -15,10 +15,7 @@ async function login(page) {
 }
 
 test.describe('Products page', () => {
-
-    
-
-    // =====================================================
+     // =====================================================
     // 1. PAGE LOAD AND DISPLAY
     // =====================================================
     test.describe('Page load and display', () => {
@@ -32,8 +29,6 @@ test.describe('Products page', () => {
             await expect(page.getByText(data.validUser.email)).toBeVisible();
         });
 
-        
-
         test('every product shows name, price, heart and Add to cart', async ({ productsPage }) => {
             const count = await productsPage.getProductCount();
             for (let i = 0; i < count; i++) {
@@ -44,13 +39,7 @@ test.describe('Products page', () => {
                 await expect(productsPage.addToCartOf(card)).toBeVisible();
             }
         });
-
-        
-
-        
-
-        
-
+      
         test('page still shows all products after a reload', async ({ page, productsPage }) => {
             const before = await productsPage.getProductCount();
             await page.reload();
@@ -110,8 +99,6 @@ test.describe('Products page', () => {
             });
     });
 
- 
-
     // =====================================================
     // 3. FAVOURITES (HEART ICON)
     // =====================================================
@@ -125,9 +112,6 @@ test.describe('Products page', () => {
             await productsPage.toggleFavourite(0);                      // put it back
             await expect.poll(() => productsPage.getFavouriteState(0)).toBe(before);
         });
-
-      
-        
 
         test('favourite stays after the page is reloaded', async ({ page, productsPage }) => {
             const before = await productsPage.getFavouriteState(0);
@@ -149,8 +133,6 @@ test.describe('Products page', () => {
 // =====================================================
 
 test.describe('Sorting', () => {
-
-    
 
     test('@smoke Order by dropdown shows sorting options', async ({ productsPage }) => {
 
@@ -247,7 +229,7 @@ test.describe('User menu', () => {
 
 });
 
-}); // CLOSES Products page describe
+}); 
 
 // =====================================================
 // 6. WITHOUT LOGGING IN
