@@ -8,8 +8,7 @@ class CheckoutPage {
 
         // Checkout information heading
         this.heading = page.getByRole('heading', {name: /checkout:\s*your information/i});
-        
-        this.emailDisplay = page.getByText('test@qabrains.com',{ exact: true });
+
 
         this.firstName = page.getByPlaceholder('Ex. John');
 

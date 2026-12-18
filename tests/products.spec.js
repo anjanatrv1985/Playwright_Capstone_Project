@@ -1,18 +1,7 @@
 const { test, expect } = require('../fixtures/testFixtures');
 const JsonReader = require('../utils/jsonReader');
-const ProductsPage= require('../pages/ProductsPage');
-const CartPage = require('../pages/CartPage');
 
 const data = JsonReader.getTestData();
-
-// Logs in through the UI. Used before every test in the main block.
-async function login(page) {
-    await page.goto('/ecommerce/login');
-    await page.locator('#email').fill(data.validUser.email);
-    await page.locator('#password').fill(data.validUser.password);
-    await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page).toHaveURL(/\/ecommerce$/);
-}
 
 test.describe('Products page', () => {
      // =====================================================
@@ -187,7 +176,8 @@ test.describe('Sorting', () => {
 
     });
 
-    
+});
+
 // =====================================================
 // 5. USER MENU / LOGOUT
 // =====================================================
@@ -223,8 +213,6 @@ test.describe('User menu', () => {
     );
 
 });
-
-}); 
 
 // =====================================================
 // 6. WITHOUT LOGGING IN

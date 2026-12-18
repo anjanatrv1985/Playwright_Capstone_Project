@@ -1,5 +1,6 @@
 const { test: base, expect } = require('@playwright/test');
 
+const LoginPage = require('../pages/LoginPage');
 const ProductsPage = require('../pages/ProductsPage');
 const CartPage = require('../pages/CartPage');
 const CheckoutPage = require('../pages/CheckoutPage');
@@ -14,8 +15,18 @@ const data = JsonReader.getTestData();
 
 const test = base.extend({
 
-    // Initialize reusable login helper
-    // ==================================================
+// ==================================================
+// LOGIN PAGE FIXTURE (no login, just the page object)
+// ==================================================
+
+loginPage: async ({ page }, use) => {
+
+    const loginPage = new LoginPage(page);
+
+    await use(loginPage);
+},
+
+// ==================================================
 // CHECKOUT PAGE FIXTURE
 // ==================================================
 
@@ -36,6 +47,8 @@ favouritesPage: async ({ page }, use) => {
 
     await use(favouritesPage);
 },
+
+    // Initialize reusable login helper
     loginHelper: async ({ page }, use) => {
 
         const loginHelper = new LoginHelper(page);

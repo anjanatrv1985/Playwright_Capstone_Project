@@ -1,25 +1,21 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../fixtures/testFixtures');
 const JsonReader = require('../utils/jsonReader');
-const LoginPage = require('../pages/LoginPage');
 const data = JsonReader.getTestData();
 
 test.describe('Login', () => {
 
-    let loginPage;
-
     test.beforeEach(async ({ page }) => {
-        loginPage = new LoginPage(page);
         await page.goto('/ecommerce/login');
     });
 
     // ---------- Valid login ----------
-    test('@smoke Valid Login', async ({ page }) => {
+    test('@smoke Valid Login', async ({ page, loginPage }) => {
         await loginPage.login(data.validUser.email, data.validUser.password);
         await expect(page).toHaveURL(/\/ecommerce$/, { timeout: 15000 });
     });
 
     // ---------- Invalid login ----------
-    test('@regression wrong email and wrong password', async ({ page }) => {
+    test('@regression wrong email and wrong password', async ({ page, loginPage }) => {
         await loginPage.login(data.invalidUser.email, data.invalidUser.password);
 
         // Still on the login page = login was refused
@@ -27,34 +23,34 @@ test.describe('Login', () => {
         await expect(page.getByText(/incorrect/i).first()).toBeVisible();
     });
 
-    test('@regression correct email with wrong password', async ({ page }) => {
+    test('@regression correct email with wrong password', async ({ page, loginPage }) => {
         await loginPage.login(data.validUser.email, data.invalidUser.password);
 
         await expect(page).toHaveURL(/\/ecommerce\/login/);
         await expect(page.getByText(/incorrect/i).first()).toBeVisible();
     });
 
-    test('@regression wrong email with correct password', async ({ page }) => {
+    test('@regression wrong email with correct password', async ({ page, loginPage }) => {
         await loginPage.login(data.invalidUser.email, data.validUser.password);
 
         await expect(page).toHaveURL(/\/ecommerce\/login/);
         await expect(page.getByText(/incorrect/i).first()).toBeVisible();
     });
 
-    test('@regression empty email and empty password', async ({ page }) => {
+    test('@regression empty email and empty password', async ({ page, loginPage }) => {
         await loginPage.loginButton.click();
 
         await expect(page).toHaveURL(/\/ecommerce\/login/);
     });
 
-    test('@regression empty email only', async ({ page }) => {
+    test('@regression empty email only', async ({ page, loginPage }) => {
         await loginPage.passwordInput.fill(data.validUser.password);
         await loginPage.loginButton.click();
 
         await expect(page).toHaveURL(/\/ecommerce\/login/);
     });
 
-    test('@regression empty password only', async ({ page }) => {
+    test('@regression empty password only', async ({ page, loginPage }) => {
         await loginPage.emailInput.fill(data.validUser.email);
         await loginPage.loginButton.click();
 
