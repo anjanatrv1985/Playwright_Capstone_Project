@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Playwright + JavaScript POM framework for the QA Brains practice e-commerce site",
   "scripts": {
-    "clean": "node -e \"['allure-results','allure-report','test-results','playwright-report','screenshots'].forEach(d=>require('fs').rmSync(d,{recursive:true,force:true}))\"",
+    "clean": "node -e \"['allure-results','allure-report','test-results','playwright-report','screenshots'].forEach(function(d){require('fs').rmSync(d,{recursive:true,force:true})})\"",
     "test": "npm run clean && playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
