@@ -13,18 +13,14 @@ class ProductsPage {
             exact: true
         });
 
-       // this.cartIcon = page.locator('header svg').first();
-       this.cartIcon = page.locator('#ecommerce-header').getByRole('button').filter({ hasText: /^\d*$/ });
+        this.cartIcon = page.locator('#ecommerce-header').getByRole('button').filter({ hasText: /^\d*$/ });
 
         this.sortDropdown = page.locator('button:has-text("Select"), button[role="combobox"]');
 
         // Product cards
         // Every Add To Cart button belongs to one product card.
 
-        this.addToCartButtons =
-            page.getByRole('button', {
-                name: /add to cart/i
-            });
+        this.addToCartButtons = page.getByRole('button', {name: /add to cart/i});
     }
 
     // ==================================================
