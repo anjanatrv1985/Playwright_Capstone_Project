@@ -13,7 +13,8 @@ class ProductsPage {
             exact: true
         });
 
-        this.cartIcon = page.locator('header svg').first();
+       // this.cartIcon = page.locator('header svg').first();
+       this.cartIcon = page.locator('#ecommerce-header').getByRole('button').filter({ hasText: /^\d*$/ });
 
         this.sortDropdown = page.locator('button:has-text("Select"), button[role="combobox"]');
 

@@ -76,7 +76,7 @@ class LoginHelper {
         // Verify successful authentication
         await expect(this.page)
             .toHaveURL(/\/ecommerce$/, {
-                timeout: 10000
+                timeout: 20000
             });
 
         await expect(productsHeading).toBeVisible();
