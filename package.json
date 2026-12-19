@@ -9,7 +9,7 @@
     "test:regression": "playwright test --grep @regression",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
-    "allure:generate": "allure generate allure-results -o allure-report",
+    "allure:generate": "allure generate allure-results -o allure-report --clean",
     "allure:open": "allure open allure-report"
   },
   "keywords": [],

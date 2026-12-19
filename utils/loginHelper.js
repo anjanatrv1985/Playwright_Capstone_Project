@@ -1,85 +1,25 @@
 const { expect } = require('@playwright/test');
+const LoginPage = require('../pages/LoginPage');
 
 class LoginHelper {
 
     constructor(page) {
         this.page = page;
+        this.loginPage = new LoginPage(page);   // reuse the page object's locators
+        this.productsHeading = page.getByRole('heading', { name: 'Products', exact: true });
     }
 
     async login(email, password) {
+        // Open the login page and wait until the form is ready
+        await this.page.goto('/ecommerce/login', { waitUntil: 'domcontentloaded' });
+        await expect(this.loginPage.emailInput).toBeVisible({ timeout: 10000 });
 
-        // Navigate to login
-        await this.page.goto('/ecommerce/login', {
-            waitUntil: 'domcontentloaded'
-        });
+        // Use the page object to fill the form and click Login
+        await this.loginPage.login(email, password);
 
-        // Define page locators
-        const emailTextbox = this.page.locator('#email');
-
-        const passwordTextbox = this.page.locator('#password');
-
-        const loginButton = this.page.getByRole('button', {
-            name: 'Login',
-            exact: true
-        });
-
-        const productsHeading = this.page.getByRole('heading', {
-            name: 'Products',
-            exact: true
-        });
-
-        // Wait until either the login form or
-        // authenticated Products page becomes visible.
-        await expect.poll(async () => {
-
-            if (await productsHeading.isVisible()) {
-                return 'products';
-            }
-
-            if (await emailTextbox.isVisible()) {
-                return 'login';
-            }
-
-            return 'loading';
-
-        }, {
-            timeout: 10000
-        }).not.toBe('loading');
-
-        // Check whether the user is already logged in
-        if (await productsHeading.isVisible()) {
-
-            await expect(this.page)
-                .toHaveURL(/\/ecommerce$/);
-
-            return;
-        }
-
-        // Login form is available
-        await expect(emailTextbox).toBeVisible();
-
-        await expect(passwordTextbox).toBeVisible();
-
-        // Enter credentials
-        await emailTextbox.fill(email);
-
-        await passwordTextbox.fill(password);
-
-        // Verify values before submitting
-        await expect(emailTextbox).toHaveValue(email);
-
-        await expect(passwordTextbox).toHaveValue(password);
-
-        // Click Login
-        await loginButton.click();
-
-        // Verify successful authentication
-        await expect(this.page)
-            .toHaveURL(/\/ecommerce$/, {
-                timeout: 20000
-            });
-
-        await expect(productsHeading).toBeVisible();
+        // Confirm the login worked
+        await expect(this.page).toHaveURL(/\/ecommerce$/, { timeout: 20000 });
+        await expect(this.productsHeading).toBeVisible();
     }
 }
 
