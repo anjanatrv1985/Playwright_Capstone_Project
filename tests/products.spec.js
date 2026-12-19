@@ -194,7 +194,7 @@ test.describe('User menu', () => {
 
             await page
                 .getByText(
-                    /logout|log out|sign out/i
+                    /log out/i
                 )
                 .first()
                 .click();
